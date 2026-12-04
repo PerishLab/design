@@ -20,7 +20,7 @@
 	} = $props();
 	let node = $state<HTMLDialogElement>();
 
- function backdrop(event: MouseEvent): void {
+ function outside(event: MouseEvent): void {
   if (!dismiss || event.target !== node) return;
   const rect = node.getBoundingClientRect();
   const bounds = [{ value: event.clientX, low: rect.left, high: rect.right }, { value: event.clientY, low: rect.top, high: rect.bottom }];
@@ -49,7 +49,7 @@
 	});
 </script>
 
-<dialog bind:this={node} class="modal" class:modal-warn={mood === "warn"} aria-label={title} onclose={() => (open = false)} oncancel={(event) => { if (!dismiss) event.preventDefault(); }} onclick={backdrop}>
+<dialog bind:this={node} class="modal" class:modal-warn={mood === "warn"} aria-label={title} onclose={() => (open = false)} oncancel={(event) => { if (!dismiss) event.preventDefault(); }} onclick={outside}>
 	<header class="modal-head">{#if mood === "warn"}<Sign name="warn" />{/if}<span>{title}</span></header>
 	<div class="modal-body">{@render children()}</div>
 	{#if foot}<footer class="modal-foot">{@render foot()}</footer>{/if}

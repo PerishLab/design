@@ -1,4 +1,4 @@
-import type { Locale } from "./context.ts";
+import type { Locale } from "./scope.ts";
 
 export type Role = "claim";
 

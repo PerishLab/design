@@ -25,8 +25,8 @@
 			"default": "./dist/focus/Tabs/Carousel/model.js"
 		},
 		"./types": {
-			"source": "./src/brand/types.d.ts",
-			"types": "./dist/brand/types.d.ts"
+			"source": "./src/brand/virtual.d.ts",
+			"types": "./dist/brand/virtual.d.ts"
 		}
 	},
 	"publishConfig": {

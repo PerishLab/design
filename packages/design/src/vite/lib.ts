@@ -16,8 +16,7 @@ type Middle = (req: Request, res: Reply, next: Next) => void;
 type Module = object;
 type Graph = Record<"getModuleById", (id: string) => Module | undefined> &
 	Record<"invalidateModule", (node: Module) => void>;
-type Server = {
-	middlewares: { use(middle: Middle): void };
+type Server = Record<"middlewares", { use(middle: Middle): void }> & {
 	watcher: {
 		on(event: "add" | "unlink", run: (file: string) => void): void;
 	};
@@ -27,7 +26,7 @@ type Asset = {
 	type: "asset";
 	source: string | Buffer;
 } & Record<"fileName", string>;
-type Context = Record<"addWatchFile", (path: string) => void> &
+type Hook = Record<"addWatchFile", (path: string) => void> &
 	Record<"emitFile", (file: Asset) => void>;
 type Config = {
 	root: string;
@@ -44,11 +43,11 @@ type Plugin = {
 	config(): Promise<object>;
 	load(id: string): string | null;
 } & Record<"configResolved", (config: Config) => void> &
-	Record<"buildStart", (this: Context) => void> &
+	Record<"buildStart", (this: Hook) => void> &
 	Record<"resolveId", (id: string) => string | null> &
 	Record<"configureServer", (server: Server) => void> &
 	Record<"configurePreviewServer", (server: Server) => void> &
-	Record<"generateBundle", (this: Context) => void> &
+	Record<"generateBundle", (this: Hook) => void> &
 	Record<"transformIndexHtml", () => ReturnType<typeof head>>;
 
 const PUBLIC = "virtual:perish/views";
@@ -175,7 +174,7 @@ export function design(options: Options = {}): Plugin {
 		fresh();
 	}
 
-	function start(this: Context): void {
+	function start(this: Hook): void {
 		fresh();
 		this.addWatchFile(branded.source);
 		for (const route of routes) {
@@ -207,7 +206,7 @@ export function design(options: Options = {}): Plugin {
 		return options.brand ? head(branded, options.brand, base) : [];
 	}
 
-	function bundle(this: Context): void {
+	function bundle(this: Hook): void {
 		if (carrying) {
 			for (const image of new Map(
 				branded.images.map((image) => [image.file, image]),

@@ -117,7 +117,7 @@
 		notify(`已吊销 ${picked.name} 的活跃凭据。`);
 	}
 
-	const handlers: Record<string, () => void> = {
+	const commands: Record<string, () => void> = {
 		accounts: () => swap(),
 		rotate: () => {
 			rotate = true;
@@ -127,7 +127,7 @@
 	};
 
 	function command(value: string): void {
-		handlers[value]?.();
+		commands[value]?.();
 	}
 
 	function jump(href: string): void {

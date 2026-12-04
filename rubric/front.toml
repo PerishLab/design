@@ -7,7 +7,7 @@
 # the point of this file, not its contents.
 #
 # Nothing reads this yet, deliberately. Six of its laws have a machine home
-# (`apps/docs/tests/onramp.test.ts`, `apps/docs/tests/tally.test.ts`); the rest
+# (`apps/docs/tests/entry.test.ts`, `apps/docs/tests/tally.test.ts`); the rest
 # are held by a person, and one of them — `one-payload` — is held by a person
 # permanently, because mechanizing it would cost the thing it checks. A tool
 # that reads this file should not exist until the shape stops moving.
@@ -332,7 +332,7 @@ id = "step-runs"
 says = "every step of an onramp brings in what it uses"
 kind = "machine"
 holds = true
-home = "apps/docs/tests/onramp.test.ts"
+home = "apps/docs/tests/entry.test.ts"
 # The first law in this repository that holds a statement about meaning rather
 # than shape. It found two faults the eye had passed a dozen times.
 
@@ -341,7 +341,7 @@ id = "step-fits"
 says = "no step exceeds the column it is displayed in"
 kind = "machine"
 holds = true
-home = "apps/docs/tests/onramp.test.ts"
+home = "apps/docs/tests/entry.test.ts"
 
 [[law]]
 id = "leftover-owned"
