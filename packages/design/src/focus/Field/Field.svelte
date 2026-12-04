@@ -6,7 +6,8 @@
  let { label, value = $bindable(""), change, kind = "text", hint, help, error, disabled = false, readonly = false, required = false, look = "plain", name, autocomplete = "off" }: {
   label: string; value?: string; change?: (next: string) => void; kind?: "text" | "password" | "email" | "url" | "number" | "area"; hint?: string; help?: string;
   error?: string; disabled?: boolean; readonly?: boolean; required?: boolean;
-  look?: "plain" | "float"; name?: string; autocomplete?: HTMLInputAttributes["autocomplete"];
+  look?: "plain" | "float"; name?: string;
+ } & Partial<Record<"autocomplete", HTMLInputAttributes["autocomplete"]>> & {
  } = $props();
  let described = $derived([help ? `${id}-help` : "", error ? `${id}-error` : ""].filter(Boolean).join(" ") || undefined);
  function take(next: string): void { value = next; change?.(next); }

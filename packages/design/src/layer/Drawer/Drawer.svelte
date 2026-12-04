@@ -23,7 +23,7 @@
 	} = $props();
 	let node = $state<HTMLDialogElement>();
 
-	function backdrop(event: MouseEvent): void {
+	function outside(event: MouseEvent): void {
 		if (!dismiss || event.target !== node) return;
 		const rect = node.getBoundingClientRect();
 		const bounds = [
@@ -65,7 +65,7 @@
 	});
 </script>
 
-<dialog bind:this={node} class="drawer" tabindex="-1" aria-labelledby={`${id}-title`} onclose={() => (open = false)} oncancel={(event) => { if (!dismiss) event.preventDefault(); }} onclick={backdrop}>
+<dialog bind:this={node} class="drawer" tabindex="-1" aria-labelledby={`${id}-title`} onclose={() => (open = false)} oncancel={(event) => { if (!dismiss) event.preventDefault(); }} onclick={outside}>
 	<div class="drawer-shell">
 		<header class="drawer-head">
 			<div class="drawer-copy">

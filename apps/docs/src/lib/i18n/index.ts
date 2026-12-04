@@ -1,9 +1,9 @@
-import { type Locale, tongue } from "./context.ts";
 import * as english from "./en/index.ts";
+import { type Locale, tongue } from "./scope.ts";
 import * as chinese from "./zh/index.ts";
 
-export type { Locale } from "./context.ts";
-export { stage, tongue } from "./context.ts";
+export type { Locale } from "./scope.ts";
+export { stage, tongue } from "./scope.ts";
 
 export type Speak = <T = string>(path: string) => T;
 
