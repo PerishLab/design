@@ -23,10 +23,6 @@ name = ["README.md"]
 note = "The public introduction."
 
 [[layout.file]]
-name = ["LEDGER.md"]
-note = "The defect ledger the proof screen and probe themes feed."
-
-[[layout.file]]
 name = ["package.json", "pnpm-lock.yaml", "pnpm-workspace.yaml", "biome.json", ".npmrc"]
 note = "The pnpm workspace anchors."
 

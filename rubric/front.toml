@@ -12,8 +12,8 @@
 # permanently, because mechanizing it would cost the thing it checks. A tool
 # that reads this file should not exist until the shape stops moving.
 #
-# LEDGER.md records what went wrong. This records what must hold. The evidence
-# for both lives in LEDGER; the direction lives in PerishLab/design#4 and its
+# PerishLab/design#95 records what went wrong. This records what must hold. The evidence
+# for both lives in PerishLab/design#95; the direction lives in PerishLab/design#4 and its
 # sub-issues.
 
 [surface]
